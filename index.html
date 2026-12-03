@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md Ibrahim — DreamBerry | Logo, Web & Social Media Designer</title>
+<meta name="description" content="Md Ibrahim (DreamBerry) — digital designer based in Saudi Arabia. Logo & brand kits, landing pages, Instagram design packs, AI UGC video ads and premium stock backgrounds.">
+<meta property="og:title" content="Md Ibrahim — DreamBerry | Digital Designer">
+<meta property="og:description" content="Logo & brand kits, landing pages, Instagram design packs, AI UGC video ads and stock backgrounds.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="logo.png">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+:root{
+  --bg:#0b0e14; --bg2:#11151f; --card:#151a26; --line:#232a3a;
+  --gold:#d4af37; --gold2:#f0d47a; --text:#eef1f6; --muted:#9aa5b5;
+  --radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--gold);text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(11,14,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.15rem;letter-spacing:.3px}
+.brand img{width:40px;height:40px;border-radius:10px}
+.brand span{color:var(--gold)}
+.navlinks{display:flex;gap:26px;font-size:.95rem}
+.navlinks a{color:var(--text)}
+.navlinks a:hover{color:var(--gold)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold),#b8912a);color:#14100a;font-weight:700;padding:12px 26px;border-radius:999px;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,175,55,.35)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn.small{padding:9px 20px;font-size:.9rem}
+@media(max-width:720px){.navlinks{display:none}}
+.hero{padding:84px 0 64px;text-align:center;background:radial-gradient(ellipse at top,#1a2133 0%,var(--bg) 60%)}
+.hero .badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:5px 16px;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-size:clamp(2.1rem,5.4vw,3.6rem);line-height:1.15;margin-bottom:16px}
+.hero h1 .gold{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto 30px;font-size:1.08rem}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:52px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 28px;min-width:150px}
+.stat b{font-size:1.5rem;color:var(--gold);display:block}
+.stat span{color:var(--muted);font-size:.85rem}
+section{padding:70px 0}
+.kicker{color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-size:.8rem;text-align:center}
+h2{font-size:clamp(1.6rem,3.6vw,2.3rem);text-align:center;margin:8px 0 12px}
+.sub{color:var(--muted);text-align:center;max-width:620px;margin:0 auto 40px}
+.alt{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:center;max-width:900px;margin:0 auto}
+.about-grid img{border-radius:20px;border:1px solid var(--line)}
+.about-grid p{color:var(--muted);margin-bottom:14px}
+.about-grid b{color:var(--text)}
+@media(max-width:720px){.about-grid{grid-template-columns:1fr;text-align:center}.about-grid img{margin:0 auto}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:.2s}
+.card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.card .icon{font-size:1.9rem;margin-bottom:12px}
+.card h3{margin-bottom:8px;font-size:1.12rem}
+.card p{color:var(--muted);font-size:.94rem;margin-bottom:14px}
+.card .price{color:var(--gold);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.work{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:.2s}
+.work:hover{border-color:var(--gold);transform:translateY(-3px)}
+.work img{height:190px;width:100%;object-fit:cover}
+.work .meta{padding:13px 16px}
+.work .meta b{font-size:.95rem;display:block}
+.work .meta span{color:var(--muted);font-size:.8rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;text-align:center}
+.step .num{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#b8912a);color:#14100a;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.step p{color:var(--muted);font-size:.93rem}
+.faq{max-width:760px;margin:0 auto}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:var(--muted);margin-top:8px;font-size:.95rem}
+.cta-band{text-align:center;background:linear-gradient(135deg,#1a2133,#10131c);border:1px solid var(--line);border-radius:20px;padding:48px 24px}
+.cta-band h2{margin-bottom:10px}
+.cta-band p{color:var(--muted);margin-bottom:24px}
+footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--muted);font-size:.9rem}
+footer .links{display:flex;gap:22px;justify-content:center;margin-bottom:12px}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:100;flex-direction:column;padding:20px}
+#lightbox img{max-height:78vh;border-radius:12px}
+#lightbox p{margin-top:14px;color:var(--muted)}
+#lightbox .x{position:absolute;top:18px;right:26px;font-size:2rem;color:#fff;cursor:pointer;background:none;border:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><img src="logo.png" alt="DreamBerry logo">Dream<span>Berry</span></div>
+    <nav class="navlinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small" href="https://www.fiverr.com/dreamberryibrah" target="_blank" rel="noopener">Hire Me</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="badge">Digital Designer · Al Lith, Saudi Arabia</div>
+    <h1>Designs that make brands<br><span class="gold">impossible to ignore.</span></h1>
+    <p>I'm Md Ibrahim, the designer behind <b>DreamBerry</b>. I create logo &amp; brand kits, high-converting landing pages, scroll-stopping Instagram designs and AI UGC video ads for businesses worldwide.</p>
+    <div class="cta">
+      <a class="btn" href="https://www.fiverr.com/dreamberryibrah" target="_blank" rel="noopener">Order on Fiverr</a>
+      <a class="btn ghost" href="#work">View My Work</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>5</b><span>Design services</span></div>
+      <div class="stat"><b>12+</b><span>Stock artworks published</span></div>
+      <div class="stat"><b>24h</b><span>Response time</span></div>
+      <div class="stat"><b>100%</b><span>Custom work, no templates</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="kicker">About</div>
+    <h2>Meet the designer</h2>
+    <div class="about-grid">
+      <img src="logo.png" alt="DreamBerry gold DB logo">
+      <div>
+        <p>I'm <b>Md Ibrahim</b>, a digital designer and AI content creator based in <b>Al Lith, Saudi Arabia</b>, working with clients around the world under the <b>DreamBerry</b> brand.</p>
+        <p>My focus is simple: clean, premium design that helps small brands look big. Every project is made from scratch for your business — your colours, your audience, your goals — and delivered on time, with revisions until it feels right.</p>
+        <p>Languages: <b>English</b> (fluent) · <b>Bengali</b> (native) · <b>Arabic</b> (basic)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="alt">
+  <div class="wrap">
+    <div class="kicker">Services</div>
+    <h2>What I can do for you</h2>
+    <p class="sub">Clear packages, honest prices, fast delivery. Order securely through Fiverr — payment is held safely until you approve the work.</p>
+    <div class="cards">
+      <div class="card"><div class="icon">🎨</div><h3>Logo &amp; Mini Brand Kit</h3><p>A modern, memorable logo plus a mini brand kit — colour palette, fonts and ready-to-use files for print and web.</p><div class="price">From $15</div></div>
+      <div class="card"><div class="icon">💻</div><h3>Landing Page Design</h3><p>A fast, modern one-page website designed to turn visitors into customers — mobile-first and conversion-focused.</p><div class="price">From $80</div></div>
+      <div class="card"><div class="icon">📱</div><h3>Instagram Design Pack</h3><p>Scroll-stopping post designs with captions, matched to your brand so your feed looks professional every day.</p><div class="price">From $20</div></div>
+      <div class="card"><div class="icon">🎬</div><h3>AI UGC Video Ads</h3><p>Realistic AI spokesperson video ads for TikTok, Reels and Meta — hooks, captions and commercial rights included.</p><div class="price">From $50</div></div>
+      <div class="card"><div class="icon">🖼️</div><h3>Stock Backgrounds &amp; Art</h3><p>Premium gradients, geometric patterns and celebration artwork, licensed for your projects via stock agencies.</p><div class="price">Licensed via agencies</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="kicker">Portfolio</div>
+    <h2>Selected work</h2>
+    <p class="sub">A selection of my stock artwork collection — abstract gradients, Islamic geometric patterns, celebration art and soft bokeh backgrounds. Click any piece to view it larger. Full-resolution files are licensed through stock agencies.</p>
+    <div class="grid">
+      <div class="work"><img src="img/gradient-blue-purple-waves.jpg" alt="Blue Purple Wave Gradient"><div class="meta"><b>Blue Purple Wave Gradient</b><span>Abstract Background</span></div></div>
+      <div class="work"><img src="img/gradient-sunset-orange-pink.jpg" alt="Sunset Orange Pink Gradient"><div class="meta"><b>Sunset Orange Pink Gradient</b><span>Abstract Background</span></div></div>
+      <div class="work"><img src="img/gradient-emerald-teal-blur.jpg" alt="Emerald Teal Blur Gradient"><div class="meta"><b>Emerald Teal Blur Gradient</b><span>Abstract Background</span></div></div>
+      <div class="work"><img src="img/islamic-geometric-gold-navy.jpg" alt="Islamic Geometric Gold on Navy"><div class="meta"><b>Islamic Geometric Gold on Navy</b><span>Geometric Pattern</span></div></div>
+      <div class="work"><img src="img/islamic-geometric-teal-arabesque.jpg" alt="Teal Arabesque Geometric Pattern"><div class="meta"><b>Teal Arabesque Pattern</b><span>Geometric Pattern</span></div></div>
+      <div class="work"><img src="img/islamic-geometric-cream-beige.jpg" alt="Cream Beige Islamic Pattern"><div class="meta"><b>Cream Beige Islamic Pattern</b><span>Geometric Pattern</span></div></div>
+      <div class="work"><img src="img/celebration-gold-confetti-black.jpg" alt="Gold Confetti on Black"><div class="meta"><b>Gold Confetti on Black</b><span>Celebration Art</span></div></div>
+      <div class="work"><img src="img/celebration-champagne-bokeh-confetti.jpg" alt="Champagne Bokeh Confetti"><div class="meta"><b>Champagne Bokeh Confetti</b><span>Celebration Art</span></div></div>
+      <div class="work"><img src="img/celebration-rosegold-glitter-burgundy.jpg" alt="Rose Gold Glitter on Burgundy"><div class="meta"><b>Rose Gold Glitter</b><span>Celebration Art</span></div></div>
+      <div class="work"><img src="img/bokeh-pastel-pink-blue.jpg" alt="Pastel Pink Blue Bokeh"><div class="meta"><b>Pastel Pink Blue Bokeh</b><span>Bokeh Background</span></div></div>
+      <div class="work"><img src="img/bokeh-golden-hour-warm.jpg" alt="Golden Hour Warm Bokeh"><div class="meta"><b>Golden Hour Warm Bokeh</b><span>Bokeh Background</span></div></div>
+      <div class="work"><img src="img/bokeh-winter-blue-white.jpg" alt="Winter Blue White Bokeh"><div class="meta"><b>Winter Blue White Bokeh</b><span>Bokeh Background</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="alt">
+  <div class="wrap">
+    <div class="kicker">Process</div>
+    <h2>How working with me goes</h2>
+    <p class="sub">Simple, safe and transparent — from first message to final files.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Brief</h3><p>Tell me about your brand and what you need. I reply within 24 hours.</p></div>
+      <div class="step"><div class="num">2</div><h3>Design</h3><p>I create your design from scratch and share previews for your feedback.</p></div>
+      <div class="step"><div class="num">3</div><h3>Revisions</h3><p>We refine together until the design feels exactly right for your brand.</p></div>
+      <div class="step"><div class="num">4</div><h3>Delivery</h3><p>You receive all final files, ready to use. Payment releases only when you approve.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="kicker">FAQ</div>
+    <h2>Common questions</h2>
+    <p class="sub"></p>
+    <div class="faq">
+      <details><summary>How do I order?</summary><p>All orders run through my Fiverr profile, where your payment is held securely by Fiverr and only released when you approve the delivery.</p></details>
+      <details><summary>Do you use templates?</summary><p>No. Every logo, page and design pack is created from scratch for your brand. I use modern design and AI tools where they help, and every delivery is customised for the client.</p></details>
+      <details><summary>How fast is delivery?</summary><p>Most packages deliver in 2–7 days depending on size. The exact timeline is shown on each Fiverr package before you order.</p></details>
+      <details><summary>Can I license your stock artwork?</summary><p>Yes — my backgrounds and patterns are licensed through stock agencies such as Dreamstime and Vecteezy, with Adobe Stock coming soon.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Ready to make your brand stand out?</h2>
+      <p>Send me a message on Fiverr — I reply within 24 hours, and your payment stays protected until you approve the work.</p>
+      <a class="btn" href="https://www.fiverr.com/dreamberryibrah" target="_blank" rel="noopener">Start Your Order</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://www.fiverr.com/dreamberryibrah" target="_blank" rel="noopener">Fiverr</a>
+      <a href="https://www.youtube.com/@DreamBerryHQ" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com/DreamBerryHQ" target="_blank" rel="noopener">X (Twitter)</a>
+      <a href="https://github.com/dreamberry-ibrahim" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div>© 2026 Md Ibrahim · DreamBerry · Al Lith, Saudi Arabia</div>
+  </div>
+</footer>
+
+<div id="lightbox">
+  <button class="x" onclick="closeLB()">×</button>
+  <img id="lbimg" src="" alt="">
+  <p id="lbcap"></p>
+</div>
+<script>
+document.querySelectorAll('.work').forEach(function(w){
+  w.addEventListener('click',function(){
+    var img=w.querySelector('img');
+    document.getElementById('lbimg').src=img.src;
+    document.getElementById('lbcap').textContent=w.querySelector('.meta b').textContent+' — preview only; full resolution licensed via stock agencies.';
+    document.getElementById('lightbox').style.display='flex';
+  });
+});
+function closeLB(){document.getElementById('lightbox').style.display='none'}
+document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)closeLB()});
+</script>
+</body>
+</html>
