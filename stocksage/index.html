@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockSage — Agentic Stock Research on Base</title>
+<meta name="description" content="StockSage is an AI research agent that reads live Chainlink NAV feeds for tokenized stocks on Base, scores them transparently, and builds an explained model portfolio. Research only — no trading.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6bff'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='bold' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <div class="brand-name">StockSage</div>
+      <div class="brand-sub">Agentic Stock Research · built on Base</div>
+    </div>
+  </div>
+  <div class="chain-status" id="chainStatus">
+    <span class="dot dot-wait" id="chainDot"></span>
+    <span id="chainText">Connecting to Base mainnet…</span>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>An AI agent that researches <span class="accent">tokenized stocks</span> on Base — and shows its work.</h1>
+  <p class="hero-p">StockSage reads live Chainlink NAV feeds and on-chain supply for Coinbase-issued tokenized stocks on Base,
+  scores every name with a transparent rulebook, and builds a model portfolio where <strong>every pick — and every rejection — is explained in plain English</strong>.
+  It never trades and never takes custody. Research only.</p>
+  <div class="hero-badges">
+    <span class="badge">Live on-chain data · Base mainnet</span>
+    <span class="badge">No wallet needed to run the agent</span>
+    <span class="badge">No trading · No custody · No advice</span>
+  </div>
+</section>
+
+<section class="panel" id="universePanel">
+  <div class="panel-head">
+    <h2>The research universe</h2>
+    <span class="panel-note" id="universeNote">12 tokenized stocks on Base · NAV from Chainlink feeds · supply read on-chain</span>
+  </div>
+  <div class="universe-grid" id="universeGrid"></div>
+</section>
+
+<section class="panel" id="controlsPanel">
+  <div class="panel-head"><h2>Run the agent</h2><span class="panel-note">Takes ~10 seconds · runs entirely in your browser</span></div>
+  <div class="controls">
+    <div class="control">
+      <label for="goalSel">Goal</label>
+      <select id="goalSel">
+        <option value="balanced">Balanced growth</option>
+        <option value="growth">Long-term growth</option>
+        <option value="preserve">Capital preservation</option>
+      </select>
+    </div>
+    <div class="control">
+      <label>Risk profile</label>
+      <div class="segmented" id="riskSeg">
+        <button data-risk="conservative">Conservative</button>
+        <button data-risk="balanced" class="active">Balanced</button>
+        <button data-risk="bold">Bold</button>
+      </div>
+    </div>
+    <div class="control">
+      <label for="horizonSel">Horizon</label>
+      <select id="horizonSel">
+        <option value="1">Under 2 years</option>
+        <option value="3" selected>2–5 years</option>
+        <option value="5">5+ years</option>
+      </select>
+    </div>
+    <div class="control">
+      <label for="amountIn">Model portfolio size (test USDC)</label>
+      <input type="number" id="amountIn" value="1000" min="100" step="50">
+    </div>
+    <div class="control control-run">
+      <button id="runBtn" class="run-btn">▶ Run StockSage</button>
+    </div>
+  </div>
+  <div class="trace-wrap">
+    <div class="trace-title">Agent reasoning trace</div>
+    <div class="trace" id="trace"><div class="trace-line dim">The agent is idle. Press “Run StockSage” and watch it research, score and allocate — step by step.</div></div>
+  </div>
+</section>
+
+<section class="panel hidden" id="resultsPanel">
+  <div class="panel-head"><h2>Model portfolio</h2><span class="panel-note" id="resultsNote"></span></div>
+  <div class="results-grid">
+    <div class="donut-box">
+      <svg id="donut" viewBox="0 0 200 200" width="230" height="230" role="img" aria-label="Portfolio allocation chart"></svg>
+      <div class="donut-center" id="donutCenter"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="holdings-box">
+      <table class="holdings" id="holdingsTable">
+        <thead><tr><th>Token</th><th>NAV (USD)</th><th>Weight</th><th>Amount</th><th>Score</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="fp-box">
+        <div class="fp-label">Portfolio fingerprint (SHA-256 of the plan)</div>
+        <div class="fp-value" id="fingerprint">—</div>
+        <div class="fp-actions">
+          <button id="copyBtn" class="mini-btn">Copy portfolio JSON</button>
+          <button id="anchorBtn" class="mini-btn accent-btn">Anchor on Base Sepolia (testnet)</button>
+        </div>
+        <div class="fp-note" id="anchorNote">Optional: if you have a wallet with free Base Sepolia testnet ETH, you can anchor this plan's fingerprint on-chain as a timestamped record. It moves no funds and buys nothing — it is a practice rehearsal on testnet.</div>
+      </div>
+    </div>
+  </div>
+  <h3 class="subhead">Why each pick made the cut</h3>
+  <div class="cards" id="pickCards"></div>
+  <h3 class="subhead">What the agent rejected — and why</h3>
+  <div class="cards" id="rejectCards"></div>
+  <div class="risk-box" id="riskBox"></div>
+</section>
+
+<section class="panel" id="methodPanel">
+  <div class="panel-head"><h2>How the agent decides</h2><span class="panel-note">Deterministic rulebook · same inputs, same outputs · read the source</span></div>
+  <div class="method-grid">
+    <div class="method-card"><h4>1 · Research</h4><p>Universe = Coinbase-issued tokenized stocks on Base (official Tokenized Stocks API). Prices come from each token's <strong>Chainlink NAV feed on Base mainnet</strong>, read live in your browser. On-chain footprint = total supply × NAV.</p></div>
+    <div class="method-card"><h4>2 · Score</h4><p>Four transparent factors, each 0–10: <strong>Momentum</strong> (3-month return), <strong>Stability</strong> (30-day volatility, inverted), <strong>Range</strong> (position in the 52-week range — the agent dislikes chasing tops and catching knives), <strong>Footprint</strong> (on-chain size, log-scaled).</p></div>
+    <div class="method-card"><h4>3 · Constrain</h4><p>Your risk profile sets the factor weights, the equity/test-USDC split, a per-position cap, a volatility ceiling and a minimum score. Private companies with no public price history (SpaceX, Anthropic) are excluded from Conservative plans and hard-capped in others.</p></div>
+    <div class="method-card"><h4>4 · Explain</h4><p>Weights are score-driven with caps redistributed. Every holding and every rejection gets a written reason generated from its own numbers. Nothing is hidden and nothing is personalised financial advice.</p></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p><strong>StockSage</strong> · Built for the Base Stocks Maxxing Season — <em>Agentic Stock Finance</em> track · by DreamBerry (@DreamBerryHQ).</p>
+  <p class="fineprint">Educational demo. Not financial advice, not an offer to buy or sell any security or token, and not affiliated with or endorsed by Base, Coinbase, Chainlink, or any issuer named here. Tokenized stocks shown are Coinbase-issued tokens on Base; holding a token does not by itself grant shareholder rights in the underlying company — see each token's prospectus. NAV is a Chainlink reference value, not a live bid/ask or execution price, and can be stale outside market hours. Market-history metrics: Yahoo Finance daily closes through Dec 8, 2026. Snapshot fallback data: Dec 9, 2026. Model portfolios are hypothetical, denominated in test USDC, and are never executed.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
