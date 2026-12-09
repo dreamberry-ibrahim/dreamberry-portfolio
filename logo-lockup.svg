@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 480">
+  <defs>
+    <linearGradient id="navy2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2542"/>
+      <stop offset="1" stop-color="#090d17"/>
+    </linearGradient>
+    <linearGradient id="gold2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2d67c"/>
+      <stop offset="0.55" stop-color="#d4af37"/>
+      <stop offset="1" stop-color="#a9821f"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="20" width="440" height="440" rx="110" fill="url(#navy2)" stroke="#d4af37" stroke-width="5"/>
+  <path d="M240 108 q3 -24 30 -31 q0 26 -23 34 q-4 1 -7 -3 z" fill="url(#gold2)"/>
+  <circle cx="240" cy="140" r="22" fill="url(#gold2)"/>
+  <text x="240" y="330" text-anchor="middle" font-family="DejaVu Serif, Georgia, serif" font-weight="bold" font-size="196" letter-spacing="-6" fill="url(#gold2)">DB</text>
+  <rect x="155" y="362" width="170" height="5" rx="2.5" fill="#d4af37" opacity="0.75"/>
+  <text x="520" y="262" font-family="DejaVu Serif, Georgia, serif" font-weight="bold" font-size="148" fill="#eef1f6">Dream<tspan fill="#d4af37">Berry</tspan></text>
+  <text x="526" y="338" font-family="DejaVu Sans, Arial, sans-serif" font-size="35" letter-spacing="10" fill="#9aa5b5">DESIGN &amp; DEVELOPMENT STUDIO</text>
+</svg>
