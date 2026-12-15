@@ -1,0 +1,30 @@
+name: Extract portfolio
+on:
+  push:
+    paths:
+      - portfolio.zip
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and commit
+        run: |
+          set -e
+          unzip -o portfolio.zip -d _extract
+          test -f _extract/index.html
+          test -d _extract/img
+          echo "Gallery image files in zip:"
+          find _extract/img -type f | wc -l
+          cp _extract/index.html index.html
+          rm -rf img
+          cp -a _extract/img img
+          rm -rf _extract portfolio.zip .github/workflows/extract-portfolio.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Deploy portfolio site with full gallery"
+          git push
