@@ -141,6 +141,68 @@ footer .links a:hover{color:var(--gold)}
 #lightbox img{max-height:78vh;border-radius:12px}
 #lightbox p{margin-top:14px;color:var(--muted);text-align:center;max-width:560px}
 #lightbox .x{position:absolute;top:18px;right:26px;font-size:2rem;color:#fff;cursor:pointer;background:none;border:none}
+
+/* Ultra featured */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:880px;margin:38px auto 0}
+.stats div{background:rgba(20,25,38,.8);border:1px solid var(--line);border-radius:16px;padding:18px 10px}
+.stats b{display:block;font-size:1.55rem;color:var(--gold2);line-height:1.1}
+.stats span{color:var(--muted);font-size:.82rem;letter-spacing:.6px;text-transform:uppercase}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:980px){.fgrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){.fgrid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.fcard{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.25s}
+.fcard:hover{transform:translateY(-5px);border-color:rgba(212,175,55,.65);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.fcard img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.fcard figcaption{padding:16px 16px 18px}
+.fcard .tag{color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase}
+.fcard h3{font-size:1.02rem;margin:5px 0 6px;line-height:1.3}
+.fcard p{color:var(--muted);font-size:.88rem;line-height:1.5}
+.order-strip{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.sticky-cta{display:none}
+@media(max-width:760px){.sticky-cta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:10px}.sticky-cta a{flex:1;text-align:center;padding:14px;border-radius:999px;font-weight:800}.sticky-cta .a{background:linear-gradient(135deg,var(--gold),#b8912a);color:#171106}.sticky-cta .b{background:#171e2f;color:var(--gold2);border:1px solid var(--gold)}body{padding-bottom:76px}}
+
+/* WOW interactive preview studio */
+.fcard{cursor:pointer;transform-style:preserve-3d;will-change:transform}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.preview-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+@media(max-width:860px){.preview-grid{grid-template-columns:1fr}}
+.stage{background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.16),transparent 60%),linear-gradient(180deg,#141a29,#0d1119);border:1px solid var(--line2);border-radius:24px;padding:34px 20px 26px;text-align:center;overflow:hidden}
+.product{margin:0 auto;transition:all .45s cubic-bezier(.2,.8,.25,1);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.product img{object-fit:cover;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.product .ptext{font-weight:800;letter-spacing:.4px;max-width:90%;word-break:break-word}
+.product.tee{width:min(330px,84vw);aspect-ratio:.92;background:var(--pc,#f5f1e8);color:#1b1b1b;clip-path:polygon(28% 0,72% 0,100% 14%,88% 30%,84% 26%,84% 100%,16% 100%,16% 26%,12% 30%,0 14%);padding:17% 20% 8%}
+.product.tee img{width:78%;aspect-ratio:1}
+.product.mug{width:min(300px,80vw);aspect-ratio:1.05;background:var(--pc,#ffffff);color:#1b1b1b;border-radius:18px 18px 34px 34px;padding:9% 16% 9% 9%}
+.product.mug::after{content:"";position:absolute;right:-44px;top:24%;width:64px;height:46%;border:16px solid var(--pc,#fff);border-left:none;border-radius:0 60px 60px 0}
+.product.mug img{width:82%;aspect-ratio:1;border-radius:50%}
+.product.tote{width:min(300px,80vw);aspect-ratio:.95;background:var(--pc,#efe6d4);color:#1b1b1b;border-radius:6px 6px 16px 16px;padding:20% 14% 8%}
+.product.tote::before{content:"";position:absolute;top:-4px;left:24%;right:24%;height:19%;border:9px solid #8a7a5c;border-bottom:none;border-radius:60px 60px 0 0}
+.product.tote img{width:80%;aspect-ratio:1}
+.product.poster{width:min(290px,78vw);aspect-ratio:.74;background:#fff;color:#1b1b1b;padding:6%;box-shadow:0 24px 50px rgba(0,0,0,.45);border:10px solid #222}
+.product.poster img{width:100%;flex:1;min-height:0}
+.product.phone{width:min(210px,62vw);aspect-ratio:.5;background:var(--pc,#171e2f);color:#fff;border-radius:36px;padding:14% 10%;border:3px solid #39445e}
+.product.phone::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:34%;height:18px;background:#0a0d13;border-radius:999px}
+.product.phone img{width:92%;aspect-ratio:1;border-radius:18px}
+.ptabs,.swatches{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.ptab,.swatch{cursor:pointer;border:1px solid var(--line2);background:var(--card);color:var(--text);border-radius:999px;padding:10px 16px;font-weight:700;font-size:.92rem}
+.ptab.on{border-color:var(--gold);color:var(--gold2);background:var(--gold-dim)}
+.swatch{width:38px;height:38px;padding:0;border-radius:50%}
+.swatch.on{outline:3px solid var(--gold);outline-offset:2px}
+.pthumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+@media(max-width:560px){.pthumbs{grid-template-columns:repeat(3,1fr)}}
+.pthumb{cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;padding:0;color:var(--muted);font-size:.68rem;font-weight:700}
+.pthumb img{width:100%;aspect-ratio:1;object-fit:cover}
+.pthumb span{display:block;padding:6px 4px;line-height:1.25}
+.pthumb.on{border-color:var(--gold);color:var(--gold2)}
+.pinput{width:100%;background:#0d1119;border:1px solid var(--line2);border-radius:14px;color:var(--text);padding:14px 16px;font-size:1rem;margin:6px 0 4px}
+.pinput:focus{outline:2px solid var(--gold)}
+.plabel{font-weight:800;margin-top:18px;display:block}
+#stageName{margin-top:20px;color:var(--muted)} #stageName b{color:var(--gold2)}
+.lightbox{position:fixed;inset:0;background:rgba(5,7,11,.92);z-index:90;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:22px}
+.lightbox.open{display:flex}.lightbox img{max-width:min(640px,92vw);max-height:72vh;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lightbox .cap{font-size:1.15rem;font-weight:800}.lightbox button{cursor:pointer}
 </style>
 </head>
 <body>
@@ -150,15 +212,7 @@ footer .links a:hover{color:var(--gold)}
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top"><img src="logo.png" alt="DreamBerry logo"><span style="color:var(--text)">Dream<span>Berry</span><small>Design &amp; Development Studio</small></span></a>
-    <nav class="navlinks">
-      <a href="#services">Services</a>
-      <a href="#products">Products</a>
-      <a href="#work">Work</a>
-      <a href="#why">Why Us</a>
-      <a href="#process">Process</a>
-      <a href="#studio">Studio</a>
-      <a href="#gallery">Designs</a><a href="#faq">FAQ</a>
-    </nav>
+    <nav class="navlinks"><a href="#featured">Featured</a><a href="#studio-preview">Preview</a><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#gallery">Designs</a><a href="#faq">FAQ</a></nav>
     <a class="btn small" href="https://www.fiverr.com/dreamberryibrah" target="_blank" rel="noopener">Start a Project</a>
   </div>
 </header>
@@ -170,7 +224,7 @@ footer .links a:hover{color:var(--gold)}
     <p><b>DreamBerry</b> is a design &amp; development studio crafting premium brand identity, full websites, AI chatbots, automation and AI video ads — built around your business, finished by hand, and delivered in days, not weeks.</p>
     <div class="cta">
       <a class="btn" href="https://www.fiverr.com/dreamberryibrah" target="_blank" rel="noopener">Start a Project</a>
-      <a class="btn ghost" href="#work">View Selected Work</a>
+      <a class="btn ghost" href="#featured">View Featured 12</a>
     </div>
     <div class="trust">
       <div><b>Escrow-protected</b> ordering</div>
@@ -178,9 +232,65 @@ footer .links a:hover{color:var(--gold)}
       <div><b>Replies within</b> 24 hours</div>
       <div><b>Custom work</b> — no templates</div>
     </div>
+    <div class="stats"><div><b>206</b><span>Original designs</span></div><div><b>7</b><span>Collections</span></div><div><b>6</b><span>Studio services</span></div><div><b>Escrow</b><span>Protected ordering</span></div></div>
     <div class="channels">Order securely on <b>Fiverr</b><span class="sep">·</span><b>Contra</b><span class="sep">·</span><b>LaborX</b><span class="sep">·</span><b>Legiit</b></div>
   </div>
 </div>
+
+
+<section id="featured">
+  <div class="wrap">
+    <div class="kicker">Featured Work</div>
+    <h2>12 designs clients see first</h2>
+    <p class="sub">Our strongest recent work, up front — gift, apparel, seasonal and brand designs made to sell on real products. The full 206-design library is below.</p>
+    <div class="fgrid"><figure class="fcard"><img loading="lazy" src="img/gallery/book-club-besties-stacked-books.jpg" alt="Book Club Besties"><figcaption><div class="tag">Gift & apparel design</div><h3>Book Club Besties</h3><p>Warm book-club artwork made for stickers, mugs, totes and tees.</p></figcaption></figure><figure class="fcard"><img loading="lazy" src="img/gallery/ramadan-mubarak-crescent-mosque.jpg" alt="Ramadan Mubarak"><figcaption><div class="tag">Seasonal greeting</div><h3>Ramadan Mubarak</h3><p>Crescent-and-mosque greeting art for cards, posters and social posts.</p></figcaption></figure><figure class="fcard"><img loading="lazy" src="img/gallery/islamic-geometric-gold-navy.jpg" alt="Islamic Geometric — Gold & Navy"><figcaption><div class="tag">Pattern & background</div><h3>Islamic Geometric — Gold & Navy</h3><p>Premium geometric pattern for covers, packaging and brand backgrounds.</p></figcaption></figure><figure class="fcard"><img loading="lazy" src="img/gallery/pickleball-mom-paddle-ball.jpg" alt="Pickleball Mom"><figcaption><div class="tag">Apparel design</div><h3>Pickleball Mom</h3><p>Playful sports-mom design built to read clearly on apparel.</p></figcaption></figure><figure class="fcard"><img loading="lazy" src="img/gallery/nurse-life-stethoscope-heart.jpg" alt="Nurse Life"><figcaption><div class="tag">Appreciation design</div><h3>Nurse Life</h3><p>Clean appreciation artwork for nurse gifts and print products.</p></figcaption></figure><figure class="fcard"><img loading="lazy" src="img/gallery/teach-love-inspire-teacher-apple.jpg" alt="Teach · Love · Inspire"><figcaption><div class="tag">Teacher appreciation</div><h3>Teach · Love · Inspire</h3><p>Bright teacher-gift design for mugs, shirts and classroom prints.</p></figcaption></figure><figure class="fcard"><img loading="lazy" src="img/gallery/matcha-mood.jpg" alt="Matcha Mood"><figcaption><div class="tag">Lifestyle illustration</div><h3>Matcha Mood</h3><p>Minimal café-style artwork for stickers, cards and merch.</p></figcaption></figure><figure class="fcard"><img loading="lazy" src="img/gallery/mahjong-club-tiles.jpg" alt="Mahjong Club"><figcaption><div class="tag">Club & hobby design</div><h3>Mahjong Club</h3><p>Bold tile artwork for club merch, gifts and social graphics.</p></figcaption></figure><figure class="fcard"><img loading="lazy" src="img/gallery/cherries-bow-burgundy.jpg" alt="Cherries & Bow"><figcaption><div class="tag">Coquette illustration</div><h3>Cherries & Bow</h3><p>Trending coquette-style art for stickers, apparel and stationery.</p></figcaption></figure><figure class="fcard"><img loading="lazy" src="img/gallery/celebration-gold-confetti-black.jpg" alt="Gold Confetti Celebration"><figcaption><div class="tag">Background & texture</div><h3>Gold Confetti Celebration</h3><p>Luxury celebration background for invitations, covers and ads.</p></figcaption></figure><figure class="fcard"><img loading="lazy" src="img/gallery/lantern-crescent-midnight-teal.jpg" alt="Lantern Crescent"><figcaption><div class="tag">Ramadan & Eid</div><h3>Lantern Crescent</h3><p>Midnight-teal lantern artwork for seasonal cards and posters.</p></figcaption></figure><figure class="fcard"><img loading="lazy" src="img/gallery/galentine-girls-club.jpg" alt="Galentine Girls Club"><figcaption><div class="tag">Friendship design</div><h3>Galentine Girls Club</h3><p>Fun friendship-club artwork for Galentine gifts and apparel.</p></figcaption></figure></div>
+    <div class="order-strip">
+      <a class="btn" href="https://www.fiverr.com/dreamberryibrah" target="_blank" rel="noopener">Order a Design Like These</a>
+      <a class="btn ghost" href="#gallery">Browse All 206 Designs</a>
+    </div>
+  </div>
+</section>
+
+
+<section id="studio-preview" class="alt">
+ <div class="wrap">
+  <div class="kicker">Interactive Preview Studio</div>
+  <h2>See it on your product — before you order</h2>
+  <p class="sub">Pick a design, choose a product and colour, type your name or brand — and watch it come alive. This is exactly how we preview your custom order.</p>
+  <div class="preview-grid">
+   <div class="stage">
+     <div class="product tee" id="product"><img id="productImg" src="img/gallery/book-club-besties-stacked-books.jpg" alt="Design preview"><div class="ptext" id="productText">Your Name Here</div></div>
+     <p id="stageName">Now previewing: <b>Book Club Besties</b> on a T-shirt</p>
+     <div class="order-strip"><a class="btn" id="orderThis" href="https://www.fiverr.com/dreamberryibrah" target="_blank" rel="noopener">Order This Style on Fiverr</a></div>
+   </div>
+   <div>
+     <span class="plabel">1 · Choose a product</span>
+     <div class="ptabs" id="ptabs">
+       <button class="ptab on" data-p="tee" data-label="T-shirt">T-shirt</button>
+       <button class="ptab" data-p="mug" data-label="Mug">Mug</button>
+       <button class="ptab" data-p="tote" data-label="Tote Bag">Tote Bag</button>
+       <button class="ptab" data-p="poster" data-label="Poster">Poster</button>
+       <button class="ptab" data-p="phone" data-label="Phone Case">Phone Case</button>
+     </div>
+     <span class="plabel">2 · Pick a colour</span>
+     <div class="swatches" id="swatches">
+       <button class="swatch on" data-c="#f5f1e8" style="background:#f5f1e8" aria-label="Cream"></button>
+       <button class="swatch" data-c="#ffffff" style="background:#ffffff" aria-label="White"></button>
+       <button class="swatch" data-c="#171e2f" style="background:#171e2f" aria-label="Navy"></button>
+       <button class="swatch" data-c="#7a1f2b" style="background:#7a1f2b" aria-label="Burgundy"></button>
+       <button class="swatch" data-c="#14532d" style="background:#14532d" aria-label="Emerald"></button>
+       <button class="swatch" data-c="#f9c6d3" style="background:#f9c6d3" aria-label="Pink"></button>
+       <button class="swatch" data-c="#f0d47a" style="background:#f0d47a" aria-label="Gold"></button>
+       <button class="swatch" data-c="#111111" style="background:#111111" aria-label="Black"></button>
+     </div>
+     <span class="plabel">3 · Add your name or brand</span>
+     <input class="pinput" id="nameInput" maxlength="28" placeholder="Type your name or brand…">
+     <span class="plabel">4 · Choose a design</span>
+     <div class="pthumbs" id="pthumbs"><button class="pthumb on" data-src="img/gallery/book-club-besties-stacked-books.jpg" data-name="Book Club Besties"><img src="img/gallery/book-club-besties-stacked-books.jpg" alt="Book Club Besties"><span>Book Club Besties</span></button><button class="pthumb" data-src="img/gallery/ramadan-mubarak-crescent-mosque.jpg" data-name="Ramadan Mubarak"><img src="img/gallery/ramadan-mubarak-crescent-mosque.jpg" alt="Ramadan Mubarak"><span>Ramadan Mubarak</span></button><button class="pthumb" data-src="img/gallery/islamic-geometric-gold-navy.jpg" data-name="Islamic Geometric"><img src="img/gallery/islamic-geometric-gold-navy.jpg" alt="Islamic Geometric"><span>Islamic Geometric</span></button><button class="pthumb" data-src="img/gallery/pickleball-mom-paddle-ball.jpg" data-name="Pickleball Mom"><img src="img/gallery/pickleball-mom-paddle-ball.jpg" alt="Pickleball Mom"><span>Pickleball Mom</span></button><button class="pthumb" data-src="img/gallery/nurse-life-stethoscope-heart.jpg" data-name="Nurse Life"><img src="img/gallery/nurse-life-stethoscope-heart.jpg" alt="Nurse Life"><span>Nurse Life</span></button><button class="pthumb" data-src="img/gallery/teach-love-inspire-teacher-apple.jpg" data-name="Teach Love Inspire"><img src="img/gallery/teach-love-inspire-teacher-apple.jpg" alt="Teach Love Inspire"><span>Teach Love Inspire</span></button><button class="pthumb" data-src="img/gallery/matcha-mood.jpg" data-name="Matcha Mood"><img src="img/gallery/matcha-mood.jpg" alt="Matcha Mood"><span>Matcha Mood</span></button><button class="pthumb" data-src="img/gallery/mahjong-club-tiles.jpg" data-name="Mahjong Club"><img src="img/gallery/mahjong-club-tiles.jpg" alt="Mahjong Club"><span>Mahjong Club</span></button><button class="pthumb" data-src="img/gallery/cherries-bow-burgundy.jpg" data-name="Cherries & Bow"><img src="img/gallery/cherries-bow-burgundy.jpg" alt="Cherries & Bow"><span>Cherries & Bow</span></button><button class="pthumb" data-src="img/gallery/celebration-gold-confetti-black.jpg" data-name="Gold Confetti"><img src="img/gallery/celebration-gold-confetti-black.jpg" alt="Gold Confetti"><span>Gold Confetti</span></button><button class="pthumb" data-src="img/gallery/lantern-crescent-midnight-teal.jpg" data-name="Lantern Crescent"><img src="img/gallery/lantern-crescent-midnight-teal.jpg" alt="Lantern Crescent"><span>Lantern Crescent</span></button><button class="pthumb" data-src="img/gallery/galentine-girls-club.jpg" data-name="Galentine Girls Club"><img src="img/gallery/galentine-girls-club.jpg" alt="Galentine Girls Club"><span>Galentine Girls Club</span></button></div>
+   </div>
+  </div>
+ </div>
+</section>
 
 <section id="services" class="alt">
   <div class="wrap">
@@ -458,23 +568,9 @@ footer .links a:hover{color:var(--gold)}
       <details><summary>How fast is delivery?</summary><p>Most packages deliver in 2–7 days depending on scope. The exact timeline and revision count are shown on each package before you order — and we tell you upfront if a deadline isn't realistic.</p></details>
       <details><summary>Can I license your stock artwork?</summary><p>Yes — the background and pattern collection is licensed through stock agencies such as Dreamstime and Vecteezy, and printed products are available in our Spreadshop and Zazzle stores.</p></details>
       <details><summary>What if I need something not listed?</summary><p>Message us on any platform or email <a href="mailto:dreamberrytv@gmail.com">dreamberrytv@gmail.com</a>. If it's design or web work, we will either quote it honestly or tell you plainly that it's not our fit.</p></details>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="cta-band">
-      <h2>Ready to look established?</h2>
-      <p>Start with a brand identity package from $25 or a full website from $80 — either way, your payment stays protected until you approve the work.</p>
-      <div class="row">
-        <a class="btn" href="https://www.fiverr.com/dreamberryibrah" target="_blank" rel="noopener">Order on Fiverr</a>
-        <a class="btn line" href="https://contra.com/dream_berry_925zbvdt" target="_blank" rel="noopener">Hire on Contra</a>
-        <a class="btn line" href="https://laborx.com/freelancers/users/id484121" target="_blank" rel="noopener">Hire on LaborX</a>
-        <a class="btn line" href="https://legiit.com/DreamBerry" target="_blank" rel="noopener">Hire on Legiit</a>
-        <a class="btn ghost" href="mailto:dreamberrytv@gmail.com">Email the Studio</a>
+    <details><summary>Can you make a design like one in the Featured 12, but for my brand?</summary><p>Yes. Send the style you like, your text, colours and where it will be used (shirt, mug, logo, social post). We create an original design in that direction for your brand — never a copy of another seller’s work.</p></details>
+      <details><summary>What do you need from me to start?</summary><p>Just your idea in plain words: what the design is for, any text, preferred colours, and examples you like. We reply with the exact package, price and delivery time before you pay anything.</p></details>
       </div>
-    </div>
   </div>
 </section>
 
@@ -505,6 +601,23 @@ function gf(){const q=document.getElementById('gsearch').value.toLowerCase();let
 document.querySelectorAll('.gbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.gbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=b.dataset.c;gf()});
 document.getElementById('gsearch').oninput=gf;gf();
 </script>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Ready to order? Let’s make your brand look established.</h2>
+      <p>Designs, brand identity from $25, websites from $80, AI video ads from $10. Message first with your idea — replies within 24 hours, and your payment stays in escrow until you approve the delivery.</p>
+      <div class="row">
+        <a class="btn" href="https://www.fiverr.com/dreamberryibrah" target="_blank" rel="noopener">Order on Fiverr</a>
+        <a class="btn line" href="https://contra.com/dream_berry_925zbvdt" target="_blank" rel="noopener">Hire on Contra</a>
+        <a class="btn line" href="https://laborx.com/freelancers/users/id484121" target="_blank" rel="noopener">Hire on LaborX</a>
+        <a class="btn line" href="https://legiit.com/DreamBerry" target="_blank" rel="noopener">Hire on Legiit</a>
+        <a class="btn ghost" href="mailto:dreamberrytv@gmail.com">Email the Studio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 <footer>
   <div class="wrap">
     <div class="links">
@@ -544,5 +657,68 @@ function closeLB(){document.getElementById('lightbox').style.display='none'}
 document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)closeLB()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLB()});
 </script>
+
+<script>
+(function(){
+ var product=document.getElementById('product'),img=document.getElementById('productImg'),
+ txt=document.getElementById('productText'),stage=document.getElementById('stageName'),
+ curName='Book Club Besties',curProd='T-shirt';
+ function say(){stage.innerHTML='Now previewing: <b>'+curName+'</b> on a '+curProd;}
+ document.getElementById('ptabs').addEventListener('click',function(e){
+   var b=e.target.closest('.ptab');if(!b)return;
+   document.querySelectorAll('.ptab').forEach(function(x){x.classList.remove('on')});
+   b.classList.add('on');product.className='product '+b.dataset.p;curProd=b.dataset.label;say();
+ });
+ document.getElementById('swatches').addEventListener('click',function(e){
+   var b=e.target.closest('.swatch');if(!b)return;
+   document.querySelectorAll('.swatch').forEach(function(x){x.classList.remove('on')});
+   b.classList.add('on');product.style.setProperty('--pc',b.dataset.c);
+   var dark=['#171e2f','#7a1f2b','#14532d','#111111'].indexOf(b.dataset.c)>-1;
+   product.style.color=dark?'#ffffff':'#1b1b1b';
+ });
+ document.getElementById('nameInput').addEventListener('input',function(e){
+   txt.textContent=e.target.value.trim()||'Your Name Here';
+ });
+ function pick(src,name){
+   img.src=src;curName=name;say();
+   document.querySelectorAll('.pthumb').forEach(function(x){x.classList.toggle('on',x.dataset.src===src)});
+ }
+ document.getElementById('pthumbs').addEventListener('click',function(e){
+   var b=e.target.closest('.pthumb');if(b)pick(b.dataset.src,b.dataset.name);
+ });
+ // Featured cards: click -> load into studio + scroll; tilt on hover
+ document.querySelectorAll('.fcard').forEach(function(card){
+   var im=card.querySelector('img'),h=card.querySelector('h3');
+   card.title='Click to preview on a product';
+   card.addEventListener('click',function(){
+     pick(im.getAttribute('src'),h.textContent);
+     document.getElementById('studio-preview').scrollIntoView({behavior:'smooth'});
+   });
+   card.addEventListener('mousemove',function(e){
+     var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+     card.style.transform='perspective(700px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-5px)';
+   });
+   card.addEventListener('mouseleave',function(){card.style.transform=''});
+ });
+ // Gallery lightbox
+ var lb=document.createElement('div');lb.className='lightbox';
+ lb.innerHTML='<img alt=""><div class="cap"></div><button class="btn small">Close</button>';
+ document.body.appendChild(lb);
+ lb.addEventListener('click',function(){lb.classList.remove('open')});
+ document.querySelectorAll('.gcard').forEach(function(card){
+   card.style.cursor='zoom-in';
+   card.addEventListener('click',function(){
+     var im=card.querySelector('img');
+     lb.querySelector('img').src=im.getAttribute('src');
+     lb.querySelector('.cap').textContent=im.alt;
+     lb.classList.add('open');
+   });
+ });
+ // Scroll reveal
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.08});
+ document.querySelectorAll('section .wrap > h2, .fcard, .card, .step').forEach(function(el){el.classList.add('reveal');io.observe(el)});
+})();
+</script>
+<div class="sticky-cta"><a class="a" href="https://www.fiverr.com/dreamberryibrah" target="_blank" rel="noopener">Order on Fiverr</a><a class="b" href="#featured">Featured 12</a></div>
 </body>
 </html>
